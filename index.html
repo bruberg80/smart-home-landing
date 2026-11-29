@@ -163,25 +163,25 @@
                         <div class="input-group">
                             <div class="input-top">
                                 <label for="batteryCap">Ёмкость аккумуляторов</label>
-                                <output id="batteryVal" for="batteryCap">32</output>
+                                <output id="batteryVal" for="batteryCap">16</output>
                             </div>
-                            <input type="range" id="batteryCap" min="5" max="80" value="32" step="1">
+                            <input type="range" id="batteryCap" min="5" max="80" value="16" step="1">
                             <div class="input-scale"><span>5 кВт·ч</span><span>80 кВт·ч</span></div>
                         </div>
                         <div class="input-group">
                             <div class="input-top">
                                 <label for="loadPower">Средняя нагрузка дома</label>
-                                <output id="loadVal" for="loadPower">500</output>
+                                <output id="loadVal" for="loadPower">1500</output>
                             </div>
-                            <input type="range" id="loadPower" min="100" max="20000" value="500" step="50">
+                            <input type="range" id="loadPower" min="100" max="20000" value="1500" step="50">
                             <div class="input-scale"><span>100 Вт</span><span>20 кВт</span></div>
                             <p class="input-hint">Свет, котёл, холодильник, Wi-Fi — около 500 Вт. Бассейн и климат — до 20 кВт.</p>
                         </div>
                     </div>
                     <div class="calc-result">
                         <p class="result-label">Время автономной работы</p>
-                        <p class="result-value"><span id="autonomyHours">46,1</span><span class="result-unit">часа</span></p>
-                        <p class="result-sub">≈ <span id="autonomyDays">1,9</span> суток без подзарядки</p>
+                        <p class="result-value"><span id="autonomyHours">7,7</span><span class="result-unit">часа</span></p>
+                        <p class="result-sub">≈ <span id="autonomyDays">0,3</span> суток без подзарядки</p>
                         <p class="calc-note">Расчёт учитывает КПД инвертора (90&nbsp;%) и глубину разряда LiFePO4 (80&nbsp;%) для сохранения ресурса.</p>
                     </div>
                 </div>
@@ -294,7 +294,7 @@
             <div class="container contacts-content">
                 <span class="eyebrow eyebrow-light"><span class="pulse" aria-hidden="true"></span>Отвечаем в течение 2 часов</span>
                 <h2>Оставьте заявку <span class="grad-light">через бота</span></h2>
-                <p class="contacts-subtitle">Нажмите кнопку ниже — откроется Telegram-бот More Power. Он задаст 4 коротких вопроса и передаст вашу заявку инженеру.</p>
+                <p class="contacts-subtitle">Нажмите кнопку ниже — откроется Telegram-бот или MAX-бот More Power. Он задаст 4 коротких вопроса и передаст вашу заявку инженеру.</p>
                 <div class="contacts-links">
                     <a href="https://t.me/more_power_help_bot?start=site" class="btn btn-primary btn-lg" rel="noopener" target="_blank">Написать в Telegram</a>
                     <a href="https://max.ru/id860212880607_1_bot?start=site" class="btn btn-ghost btn-lg" rel="noopener" target="_blank">Написать в MAX</a>
@@ -311,15 +311,15 @@
             <span>© 2026 More Power. Инженерный бутик автономных систем</span>
             <div class="footer-legal">
                 <p class="legal-requisites">Исполнитель: <span class="to-fill">ИП Фамилия Имя Отчество</span> · ИНН <span class="to-fill">000000000000</span> · ОГРНИП <span class="to-fill">000000000000000</span> · Адрес: <span class="to-fill">индекс, город, улица, дом</span></p>
-                <p class="legal-links"><a href="privacy.html">Политика обработки персональных данных</a> · <a href="privacy.html#consent">Согласие на обработку данных</a> · <a href="https://t.me/more_power_help_bot?start=site" rel="noopener" target="_blank">Telegram-бот</a></p>
+                <p class="legal-links"><a href="privacy.html">Политика обработки персональных данных</a> · <a href="privacy.html#consent">Согласие на обработку данных</a> · <a href="https://t.me/more_power_help_bot?start=site" rel="noopener" target="_blank">Telegram-бот</a> · <a href="https://max.ru/id860212880607_1_bot?start=site" rel="noopener" target="_blank">MAX-бот</a></p>
             </div>
         </div>
     </footer>
 
     <div class="mobile-cta" id="mobileCta">
-            <a href="#calculator" class="btn btn-ghost">Калькулятор</a>
-            <a href="https://t.me/more_power_help_bot?start=site" class="btn btn-primary" rel="noopener" target="_blank">Telegram</a>
-            <a href="https://max.ru/id860212880607_1_bot?start=site" class="btn btn-ghost" rel="noopener" target="_blank">MAX</a>
+        <a href="#calculator" class="btn btn-ghost">Калькулятор</a>
+        <a href="https://t.me/more_power_help_bot?start=site" class="btn btn-primary" rel="noopener" target="_blank">Telegram</a>
+        <a href="https://max.ru/id860212880607_1_bot?start=site" class="btn btn-ghost" rel="noopener" target="_blank">MAX</a>
     </div>
 
     <script>
