@@ -77,7 +77,7 @@ input:focus-visible {
 }
 .skip-link:focus-visible { top: 16px; }
 
-/* Кнопки */
+/* Кнопки (убрана анимация тени) */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -91,8 +91,7 @@ input:focus-visible {
     letter-spacing: -0.01em;
     touch-action: manipulation;
     cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-        box-shadow 0.25s ease, transform 0.25s ease;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 .btn-lg { padding: 16px 30px; font-size: 16px; }
 
@@ -101,7 +100,7 @@ input:focus-visible {
     color: #fff;
     box-shadow: 0 8px 24px rgba(22, 55, 196, 0.24);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(22, 55, 196, 0.32); }
+.btn-primary:hover { transform: translateY(-2px); }
 .btn-primary:active { transform: translateY(0); }
 
 .btn-ghost {
@@ -110,14 +109,14 @@ input:focus-visible {
     border-color: var(--line-strong);
     box-shadow: var(--shadow-sm);
 }
-.btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+.btn-ghost:hover { color: var(--blue); transform: translateY(-2px); }
 
 .btn-outline-light {
     background-color: transparent;
     color: #fff;
     border-color: rgba(255, 255, 255, 0.28);
 }
-.btn-outline-light:hover { border-color: #fff; background-color: rgba(255, 255, 255, 0.08); }
+.btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.08); }
 
 /* Шапка */
 .header {
@@ -129,7 +128,7 @@ input:focus-visible {
     background: rgba(247, 247, 244, 0.82);
     backdrop-filter: saturate(180%) blur(16px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 .header.is-scrolled {
     background: rgba(247, 247, 244, 0.94);
@@ -323,9 +322,9 @@ h1 {
     border-radius: 18px;
     background-color: var(--paper);
     border: 1px solid var(--line);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease;
 }
-.node:hover { transform: translateX(4px); border-color: var(--line-strong); }
+.node:hover { transform: translateX(4px); }
 .node-icon {
     display: grid;
     place-items: center;
@@ -484,7 +483,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
 .result-sub { margin-top: 12px; font-size: 16px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .calc-note { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-/* Тарифы */
+/* Тарифы (убрана анимация тени и рамки) */
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 .price-card {
     position: relative;
@@ -495,9 +494,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
     background-color: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease;
 }
-.price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+.price-card:hover { transform: translateY(-4px); }
 .price-card h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.02em; margin-bottom: 8px; }
 .price-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 .price-list { display: grid; gap: 10px; margin-bottom: 24px; }
@@ -549,7 +548,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
 }
 .pricing-note { margin-top: 28px; text-align: center; font-size: 13px; color: var(--muted); }
 
-/* Технологии */
+/* Технологии (убрана анимация тени и рамки) */
 .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .bento-card {
     padding: 28px;
@@ -557,9 +556,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
     background-color: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease;
 }
-.bento-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+.bento-card:hover { transform: translateY(-4px); }
 .bento-wide { grid-column: span 2; }
 .bento-icon {
     display: grid;
@@ -576,7 +575,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
 .bento-card h3 { font-size: 19px; font-weight: 680; letter-spacing: -0.02em; margin-bottom: 10px; }
 .bento-card p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
 
-/* Процесс */
+/* Процесс (убрана анимация тени) */
 .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .step-card {
     position: relative;
@@ -585,9 +584,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
     background-color: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease;
 }
-.step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.step-card:hover { transform: translateY(-4px); }
 .step-number {
     display: block;
     margin-bottom: 16px;
