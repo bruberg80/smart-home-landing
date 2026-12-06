@@ -27,10 +27,9 @@
     <meta property="twitter:description" content="Проектируем, собираем и программируем умные системы резервирования и солнечные станции. Полный цикл монтажа инженерной бригадой. Крым и Краснодарский край.">
     <meta property="twitter:image" content="https://www.more-power.ru/og-image.webp">
 
-    <!-- Оптимизация LCP: preload стилей и асинхронная загрузка без блокировки -->
+    <!-- Возвращена стандартная загрузка CSS (устраняет CLS) -->
     <link rel="preload" href="style.css" as="style" fetchpriority="high">
-    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="style.css"></noscript>
+    <link rel="stylesheet" href="style.css">
 
     <script type="application/ld+json">
     {
