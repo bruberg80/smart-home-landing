@@ -27,11 +27,10 @@
     <meta property="twitter:description" content="Проектируем, собираем и программируем умные системы резервирования и солнечные станции. Полный цикл монтажа инженерной бригадой. Крым и Краснодарский край.">
     <meta property="twitter:image" content="https://www.more-power.ru/og-image.webp">
 
-    <!-- Оптимизация LCP: preload шрифтов и стилей с высоким приоритетом -->
+    <!-- Оптимизация LCP: preload стилей и асинхронная загрузка без блокировки -->
     <link rel="preload" href="style.css" as="style" fetchpriority="high">
-    <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
 
     <script type="application/ld+json">
     {
@@ -326,7 +325,6 @@
         <a href="https://max.ru/id860212880607_1_bot?start=site" class="btn btn-ghost" rel="noopener" target="_blank">MAX</a>
     </div>
 
-    <!-- Добавлен атрибут defer для ускорения загрузки -->
     <script defer>
         const navToggle = document.getElementById('navToggle');
         const nav = document.getElementById('nav');
