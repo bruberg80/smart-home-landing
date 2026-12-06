@@ -40,8 +40,9 @@
         "image": "https://www.more-power.ru/og-image.webp",
         "address": {
             "@type": "PostalAddress",
-            "addressRegion": "Краснодарский край",
-            "addressLocality": "Краснодар",
+            "addressRegion": "Ханты-Мансийский автономный округ — Югра",
+            "addressLocality": "Сургут",
+            "streetAddress": "бульвар Писателей, д. 21, кв. 3",
             "addressCountry": "RU"
         },
         "areaServed": [
@@ -307,10 +308,10 @@
             <span>© 2026 More Power. Инженерный бутик автономных систем</span>
             <div class="footer-legal">
                 <p class="legal-requisites">
-                    Исполнитель: ИП [Фамилия И.О.] · 
+                    Исполнитель: ИП Руденко Максим Владимирович · 
                     ИНН 860212880607 · 
                     ОГРНИП 32861700082968 · 
-                    Адрес: [Укажите адрес]
+                    Адрес: Ханты-Мансийский автономный округ — Югра, г. Сургут, бульвар Писателей, д. 21, кв. 3
                 </p>
                 <p class="legal-links"><a href="privacy.html">Политика обработки персональных данных</a> · <a href="privacy.html#consent">Согласие на обработку данных</a> · <a href="https://t.me/more_power_help_bot?start=site" rel="noopener" target="_blank">Telegram-бот</a> · <a href="https://max.ru/id860212880607_1_bot?start=site" rel="noopener" target="_blank">MAX-бот</a></p>
             </div>
@@ -462,10 +463,8 @@
             const consent = localStorage.getItem('cookie_consent');
 
             if (consent === 'true') {
-                // Если уже согласились ранее, загружаем Метрику сразу
                 loadYandexMetrika();
             } else {
-                // Если нет, показываем баннер через 1 сек (чтобы не мешать LCP)
                 setTimeout(() => {
                     banner.style.display = 'block';
                 }, 1000);
