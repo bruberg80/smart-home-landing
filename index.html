@@ -21,12 +21,6 @@
     <meta property="og:image" content="https://www.more-power.ru/og-image.webp">
     <meta property="og:locale" content="ru_RU">
 
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.more-power.ru/">
-    <meta property="twitter:title" content="More Power | Автономное энергоснабжение и умный дом в Крыму и Краснодарском крае">
-    <meta property="twitter:description" content="Проектируем, собираем и программируем умные системы резервирования и солнечные станции. Полный цикл монтажа инженерной бригадой. Крым и Краснодарский край.">
-    <meta property="twitter:image" content="https://www.more-power.ru/og-image.webp">
-
     <link rel="stylesheet" href="style.css">
 
     <script type="application/ld+json">
@@ -104,7 +98,7 @@
                     </dl>
                 </div>
 
-                <!-- ===== ИНТЕРАКТИВНЫЙ ДАШБОРД ===== -->
+                <!-- ===== ИНТЕРАКТИВНЫЙ ДАШБОРД (DEYE STYLE) ===== -->
                 <div class="hero-visual">
                     <div class="dashboard-card" id="dashboard">
                         <div class="dashboard-header">
@@ -157,86 +151,69 @@
                             </div>
                         </div>
 
-                        <!-- Блоки источников -->
-                        <div class="dashboard-grid">
-                            <div class="energy-source" id="sourceSolar">
-                                <div class="source-icon solar" aria-hidden="true">☀️</div>
-                                <div class="source-info">
-                                    <span class="source-label">Солнце</span>
-                                    <span class="source-value" id="solarPower">3.0 кВт</span>
-                                    <span class="source-sub" id="solarSub">генерация</span>
+                        <!-- Схема Deye -->
+                        <div class="deye-container">
+                            <div class="deye-diagram" id="deyeDiagram">
+                                <svg class="deye-svg" id="deyeSvg">
+                                    <!-- Пути -->
+                                    <path id="pathSolar" class="flow-path" stroke="#f59e0b" fill="none" />
+                                    <path id="pathGrid" class="flow-path" stroke="#3b82f6" fill="none" />
+                                    <path id="pathHome" class="flow-path" stroke="#ef4444" fill="none" />
+                                    <path id="pathBattery" class="flow-path" stroke="#10b981" fill="none" />
+
+                                    <!-- Анимированные точки -->
+                                    <circle id="dotSolar" r="4" fill="#f59e0b" opacity="0">
+                                        <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#pathSolar"/></animateMotion>
+                                    </circle>
+                                    <circle id="dotGrid" r="4" fill="#3b82f6" opacity="0">
+                                        <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#pathGrid"/></animateMotion>
+                                    </circle>
+                                    <circle id="dotHome" r="4" fill="#ef4444" opacity="0">
+                                        <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#pathHome"/></animateMotion>
+                                    </circle>
+                                    <circle id="dotBattery" r="4" fill="#10b981" opacity="0">
+                                        <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#pathBattery"/></animateMotion>
+                                    </circle>
+                                </svg>
+
+                                <!-- Узлы -->
+                                <div class="d-node d-solar" id="nodeSolar">
+                                    <div class="d-icon" style="color: #f59e0b;">☀️</div>
+                                    <div class="d-title">Солнце</div>
+                                    <div class="d-value" id="solarPower">0.0 кВт</div>
+                                    <div class="d-sub" id="solarSub">генерация</div>
                                 </div>
-                            </div>
 
-                            <div class="energy-source" id="sourceGrid">
-                                <div class="source-icon grid" aria-hidden="true">⚡</div>
-                                <div class="source-info">
-                                    <span class="source-label">Сеть</span>
-                                    <span class="source-value" id="gridPower">0.0 кВт</span>
-                                    <span class="source-sub" id="gridSub">импорт</span>
+                                <div class="d-node d-grid" id="nodeGrid">
+                                    <div class="d-icon" style="color: #3b82f6;">⚡</div>
+                                    <div class="d-title">Сеть</div>
+                                    <div class="d-value" id="gridPower">0.0 кВт</div>
+                                    <div class="d-sub" id="gridSub">импорт</div>
                                 </div>
-                            </div>
 
-                            <div class="inverter-center">
-                                <div class="inverter-icon" aria-hidden="true">⚙️</div>
-                                <div class="inverter-label">Инвертор</div>
-                                <div class="inverter-power" id="inverterPower">5.0 кВт</div>
-                                <div class="inverter-sub">переключение &lt; 10 мс</div>
-                            </div>
-
-                            <div class="energy-source" id="sourceBattery">
-                                <div class="source-icon battery" aria-hidden="true">🔋</div>
-                                <div class="source-info">
-                                    <span class="source-label">Батарея</span>
-                                    <span class="source-value" id="batteryPower">0.0 кВт</span>
-                                    <span class="source-sub" id="batterySub">75% · LiFePO4</span>
+                                <div class="d-node d-battery" id="nodeBattery">
+                                    <div class="d-icon" style="color: #10b981;">🔋</div>
+                                    <div class="d-title">Батарея</div>
+                                    <div class="d-value" id="batteryPower">0.0 кВт</div>
+                                    <div class="d-sub" id="batterySub">75%</div>
                                 </div>
-                            </div>
 
-                            <div class="energy-source" id="sourceHome">
-                                <div class="source-icon home" aria-hidden="true">🏠</div>
-                                <div class="source-info">
-                                    <span class="source-label">Дом</span>
-                                    <span class="source-value" id="homePower">5.0 кВт</span>
-                                    <span class="source-sub" id="homeSub">потребление</span>
+                                <div class="d-node d-home" id="nodeHome">
+                                    <div class="d-icon" style="color: #ef4444;">🏠</div>
+                                    <div class="d-title">Дом</div>
+                                    <div class="d-value" id="homePower">0.0 кВт</div>
+                                    <div class="d-sub">потребление</div>
+                                </div>
+
+                                <div class="d-node d-inverter" id="nodeInverter">
+                                    <div class="d-icon-inv">⚙️</div>
+                                    <div class="d-title">Инвертор</div>
+                                    <div class="d-value" id="inverterPower">5.0 кВт</div>
+                                    <div class="d-sub" id="inverterSub">On grid</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- SVG потоки энергии -->
-                        <svg class="energy-flows" id="energyFlows" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                            <!-- Солнце → Инвертор -->
-                            <path id="flowSolar" class="flow-path" d="M 200 100 L 200 200" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.1"/>
-                            <circle class="flow-dot" r="4" fill="#f59e0b" opacity="0">
-                                <animateMotion dur="1.5s" repeatCount="indefinite" path="M 200 100 L 200 200" />
-                            </circle>
-
-                            <!-- Сеть → Инвертор -->
-                            <path id="flowGrid" class="flow-path" d="M 340 250 L 240 250" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.1"/>
-                            <circle class="flow-dot" r="4" fill="#3b82f6" opacity="0">
-                                <animateMotion dur="1.5s" repeatCount="indefinite" path="M 340 250 L 240 250" />
-                            </circle>
-
-                            <!-- Инвертор → Батарея (заряд) -->
-                            <path id="flowBattery" class="flow-path" d="M 160 240 L 80 240" stroke="#10b981" stroke-width="3" fill="none" opacity="0.1"/>
-                            <circle class="flow-dot" r="4" fill="#10b981" opacity="0">
-                                <animateMotion dur="1.5s" repeatCount="indefinite" path="M 160 240 L 80 240" />
-                            </circle>
-
-                            <!-- Батарея → Инвертор (разряд) -->
-                            <path id="flowBatteryReverse" class="flow-path" d="M 80 260 L 160 260" stroke="#10b981" stroke-width="3" fill="none" opacity="0.1"/>
-                            <circle class="flow-dot" r="4" fill="#10b981" opacity="0">
-                                <animateMotion dur="1.5s" repeatCount="indefinite" path="M 80 260 L 160 260" />
-                            </circle>
-
-                            <!-- Инвертор → Дом -->
-                            <path id="flowHome" class="flow-path" d="M 200 300 L 200 400" stroke="#ef4444" stroke-width="3" fill="none" opacity="0.1"/>
-                            <circle class="flow-dot" r="4" fill="#ef4444" opacity="0">
-                                <animateMotion dur="1.2s" repeatCount="indefinite" path="M 200 300 L 200 400" />
-                            </circle>
-                        </svg>
-
-                        <!-- Легенда -->
                         <div class="dashboard-legend">
                             <div class="legend-item"><span class="legend-color solar"></span> Солнечная генерация</div>
                             <div class="legend-item"><span class="legend-color grid"></span> Импорт из сети</div>
@@ -424,7 +401,6 @@
         <a href="https://max.ru/id860212880607_1_bot?start=site" class="btn btn-ghost" rel="noopener" target="_blank">MAX</a>
     </div>
 
-    <!-- Баннер Cookie -->
     <div id="cookie-banner" class="cookie-banner" style="display: none;">
         <div class="cookie-content">
             <p>Мы используем файлы cookie и Яндекс.Метрику для улучшения работы сайта. Продолжая просмотр, вы соглашаетесь с <a href="privacy.html">Политикой обработки данных</a>.</p>
@@ -495,10 +471,14 @@
         calculate();
     })();
 
-    // ===== ИНТЕРАКТИВНЫЙ ДАШБОРД =====
+    // ===== DEYE STYLE ДАШБОРД =====
     (function() {
         'use strict';
 
+        const diagram = document.getElementById('deyeDiagram');
+        const svg = document.getElementById('deyeSvg');
+
+        // DOM элементы
         const modeSolar = document.getElementById('modeSolar');
         const modeBattery = document.getElementById('modeBattery');
         const modeGridLimit = document.getElementById('modeGridLimit');
@@ -519,17 +499,20 @@
         const homePower = document.getElementById('homePower');
         const inverterPower = document.getElementById('inverterPower');
         const totalPower = document.getElementById('totalPower');
-
+        const inverterSub = document.getElementById('inverterSub');
+        
         const solarSub = document.getElementById('solarSub');
         const gridSub = document.getElementById('gridSub');
         const batterySub = document.getElementById('batterySub');
-        const homeSub = document.getElementById('homeSub');
         const statusText = document.getElementById('statusText');
         const systemStatus = document.getElementById('systemStatus');
 
         const sliderSolar = document.getElementById('sliderSolar');
         const sliderBattery = document.getElementById('sliderBattery');
         const sliderGridLimit = document.getElementById('sliderGridLimit');
+
+        // Координаты для SVG
+        let invCenter, solarCenter, gridCenter, homeCenter, batteryCenter;
 
         function updateVisibility() {
             sliderSolar.classList.toggle('hidden', !modeSolar.checked);
@@ -541,89 +524,127 @@
             return v.toFixed(1).replace('.', ',') + ' кВт';
         }
 
-        // Универсальный апдейт потока: толщина и скорость зависят от мощности
-        function updateFlow(id, power, maxPower) {
-            const path = document.getElementById(id);
-            if (!path) return;
-            const dot = path.nextElementSibling;
+        // Обновление координат элементов при ресайзе
+        function updateNodeCenters() {
+            const rect = diagram.getBoundingClientRect();
+            if (rect.width === 0) return; // Защита, если скрыто
+            
+            svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+
+            const getCenter = (id) => {
+                const el = document.getElementById(id);
+                const r = el.getBoundingClientRect();
+                return {
+                    x: r.left - rect.left + r.width / 2,
+                    y: r.top - rect.top + r.height / 2,
+                    w: r.width,
+                    h: r.height
+                };
+            };
+
+            invCenter = getCenter('nodeInverter');
+            solarCenter = getCenter('nodeSolar');
+            gridCenter = getCenter('nodeGrid');
+            homeCenter = getCenter('nodeHome');
+            batteryCenter = getCenter('nodeBattery');
+
+            // Рисуем статические пути
+            setPath('pathSolar', solarCenter, invCenter);
+            setPath('pathGrid', gridCenter, invCenter);
+            setPath('pathHome', invCenter, homeCenter);
+        }
+
+        // Рисование пути с отступами от краев блоков
+        function setPath(pathId, start, end) {
+            if (!start || !end) return;
+            const dx = end.x - start.x;
+            const dy = end.y - start.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist === 0) return;
+
+            const startOffset = Math.min(start.w, start.h) / 2 + 5;
+            const endOffset = Math.min(end.w, end.h) / 2 + 5;
+
+            const x1 = start.x + (dx / dist) * startOffset;
+            const y1 = start.y + (dy / dist) * startOffset;
+            const x2 = end.x - (dx / dist) * endOffset;
+            const y2 = end.y - (dy / dist) * endOffset;
+
+            document.getElementById(pathId).setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2}`);
+        }
+
+        // Анимация потока
+        function animateFlow(pathId, dotId, power, maxPower) {
+            const path = document.getElementById(pathId);
+            const dot = document.getElementById(dotId);
             const active = power > 0.05;
 
             if (active) {
-                const ratio = Math.min(power / (maxPower || 15), 1);
-                const width = 2 + ratio * 4;          // 2–6 px
-                const duration = 1.8 - ratio * 1.2;   // 1.8–0.6 s
+                const ratio = Math.min(power / maxPower, 1);
+                const width = 2 + ratio * 4;          // 2-6px
+                const duration = 1.8 - ratio * 1.2;   // 1.8-0.6s
+
                 path.style.opacity = '0.9';
                 path.style.strokeWidth = width;
-                path.style.strokeDasharray = '8 4';
-                if (dot && dot.tagName === 'circle') {
-                    dot.style.opacity = '1';
-                    dot.setAttribute('r', (3 + ratio * 3).toFixed(1));
-                    const anim = dot.querySelector('animateMotion');
-                    if (anim) anim.setAttribute('dur', duration.toFixed(2) + 's');
-                }
+                path.style.strokeDasharray = '6 4';
+
+                dot.style.opacity = '1';
+                dot.setAttribute('r', (3 + ratio * 3).toFixed(1));
+
+                const anim = dot.querySelector('animateMotion');
+                if (anim) anim.setAttribute('dur', duration.toFixed(2) + 's');
             } else {
-                path.style.opacity = '0.08';
+                path.style.opacity = '0.1';
                 path.style.strokeWidth = 2;
-                if (dot && dot.tagName === 'circle') {
-                    dot.style.opacity = '0';
-                }
+                dot.style.opacity = '0';
             }
         }
 
         function calculate() {
-            // ---------- 1. Считываем входные данные ----------
+            // 1. Сбор данных
             const solar = modeSolar.checked ? parseFloat(inputSolar.value) : 0;
             const home = parseFloat(inputHome.value);
             const batterySoc = modeBattery.checked ? parseInt(inputBattery.value) : 0;
             const gridLimit = modeGridLimit.checked ? parseFloat(inputGridLimit.value) : Infinity;
 
-            // ---------- 2. Обновляем подписи ползунков ----------
             valSolar.textContent = solar.toFixed(1).replace('.', ',');
             valHome.textContent = home.toFixed(1).replace('.', ',');
             valBattery.textContent = batterySoc;
             valGridLimit.textContent = gridLimit === Infinity ? '∞' : gridLimit.toFixed(1).replace('.', ',');
 
-            // ---------- 3. Распределение энергии ----------
-            // Приоритет:
-            //   1) Солнце → дом
-            //   2) Излишек солнца → батарея
-            //   3) Дефицит → сеть (в пределах лимита)
-            //   4) Остаток дефицита → батарея
-            //   5) Если батареи не хватило → сеть игнорирует лимит
+            // 2. Распределение энергии (Deye Logic)
+            let fromSolar = 0, fromGrid = 0, fromBattery = 0, toBattery = 0;
 
-            let fromSolar = 0;
-            let fromGrid = 0;
-            let fromBattery = 0;
-            let toBattery = 0;
+            // Солнце питает дом
+            fromSolar = Math.min(solar, home);
+            let deficit = home - fromSolar;
+            let surplus = solar - home;
 
-            const solarToHome = Math.min(solar, home);
-            const surplus = Math.max(0, solar - home);
-            const deficit = Math.max(0, home - solar);
-
-            fromSolar = solarToHome;
-
-            // Излишек солнца → на зарядку (если накопление включено и батарея не полная)
+            // Излишек солнца в батарею
             if (surplus > 0 && modeBattery.checked && batterySoc < 100) {
                 toBattery = surplus;
             }
 
-            // Дефицит: сначала сеть (в пределах лимита), потом батарея
+            // Дефицит из сети (с учетом лимита Peak-shaving)
             if (deficit > 0) {
-                const gridCanGive = Math.min(deficit, gridLimit);
+                let gridCanGive = modeGridLimit.checked ? Math.min(deficit, gridLimit) : deficit;
                 fromGrid = gridCanGive;
-                const remainingAfterGrid = deficit - gridCanGive;
+                deficit -= gridCanGive;
+            }
 
-                if (remainingAfterGrid > 0) {
-                    if (modeBattery.checked && batterySoc > 0) {
-                        fromBattery = remainingAfterGrid;
-                    } else {
-                        // Батареи нет — сеть игнорирует лимит, иначе дом обесточен
-                        fromGrid += remainingAfterGrid;
-                    }
+            // Остаток дефицита из батареи
+            if (deficit > 0) {
+                if (modeBattery.checked && batterySoc > 0) {
+                    fromBattery = deficit;
+                    deficit = 0;
+                } else {
+                    // Если батарея пуста, сеть игнорирует лимит
+                    fromGrid += deficit;
+                    deficit = 0;
                 }
             }
 
-            // ---------- 4. Определяем статус ----------
+            // 3. Статус
             let status = 'On grid';
             let statusColor = '#22c55e';
 
@@ -645,79 +666,65 @@
             } else if (fromGrid > 0 && fromSolar > 0) {
                 status = 'Сеть + солнце';
                 statusColor = '#3b82f6';
-            } else if (fromGrid > 0 && fromBattery === 0) {
-                status = 'Сеть';
-                statusColor = '#22c55e';
             }
 
-            // Если лимит превышен, подсветим это отдельно
             if (gridLimit !== Infinity && fromGrid > gridLimit + 0.01) {
                 status = 'Лимит превышен';
                 statusColor = '#ef4444';
             }
 
-            // ---------- 5. Обновляем цифры в блоках ----------
+            // 4. Обновление UI
             solarPower.textContent = kw(fromSolar);
             gridPower.textContent = kw(fromGrid);
             homePower.textContent = kw(home);
             inverterPower.textContent = kw(home);
             totalPower.textContent = kw(home);
+            inverterSub.textContent = status;
 
             if (toBattery > 0) {
                 batteryPower.textContent = '+' + kw(toBattery);
-            } else if (fromBattery > 0) {
-                batteryPower.textContent = kw(fromBattery);
-            } else {
-                batteryPower.textContent = '0.0 кВт';
-            }
-
-            // Подписи под блоками
-            solarSub.textContent = fromSolar > 0
-                ? 'генерация ' + kw(fromSolar)
-                : (modeSolar.checked ? 'нет генерации' : 'выключено');
-
-            if (toBattery > 0) {
-                gridSub.textContent = 'нет импорта';
-            } else if (fromGrid > 0 && gridLimit !== Infinity && fromGrid > gridLimit + 0.01) {
-                gridSub.textContent = 'лимит превышен';
-            } else if (fromGrid > 0) {
-                gridSub.textContent = 'импорт ' + kw(fromGrid);
-            } else {
-                gridSub.textContent = 'нет импорта';
-            }
-
-            if (toBattery > 0) {
                 batterySub.textContent = 'заряд ' + batterySoc + '%';
             } else if (fromBattery > 0) {
+                batteryPower.textContent = kw(fromBattery);
                 batterySub.textContent = 'разряд ' + batterySoc + '%';
             } else {
+                batteryPower.textContent = '0.0 кВт';
                 batterySub.textContent = batterySoc + '% · LiFePO4';
             }
 
-            homeSub.textContent = 'потребление';
+            solarSub.textContent = fromSolar > 0 ? 'генерация' : (modeSolar.checked ? 'нет солнца' : 'выключено');
+            gridSub.textContent = fromGrid > 0 ? 'импорт' : 'нет импорта';
 
-            // ---------- 6. Статус в шапке дашборда ----------
             systemStatus.style.background = statusColor + '20';
             systemStatus.style.borderColor = statusColor + '40';
             systemStatus.style.color = statusColor;
-            const dot = systemStatus.querySelector('.status-dot');
-            if (dot) dot.style.background = statusColor;
+            systemStatus.querySelector('.status-dot').style.background = statusColor;
             statusText.textContent = status;
 
-            // ---------- 7. Подсветка блоков ----------
-            document.getElementById('sourceSolar').classList.toggle('active', fromSolar > 0.05);
-            document.getElementById('sourceGrid').classList.toggle('active', fromGrid > 0.05);
-            document.getElementById('sourceBattery').classList.toggle('active', toBattery > 0.05 || fromBattery > 0.05);
-            document.getElementById('sourceHome').classList.toggle('active', home > 0.05);
+            // Подсветка активных нод
+            document.getElementById('nodeSolar').classList.toggle('active', fromSolar > 0.05);
+            document.getElementById('nodeGrid').classList.toggle('active', fromGrid > 0.05);
+            document.getElementById('nodeBattery').classList.toggle('active', toBattery > 0.05 || fromBattery > 0.05);
+            document.getElementById('nodeHome').classList.toggle('active', home > 0.05);
 
-            // ---------- 8. Анимация потоков ----------
-            updateFlow('flowSolar', fromSolar, 10);
-            updateFlow('flowGrid', fromGrid, 10);
-            updateFlow('flowBattery', toBattery, 10);
-            updateFlow('flowBatteryReverse', fromBattery, 10);
-            updateFlow('flowHome', home, 15);
+            // 5. Обновление анимации
+            animateFlow('pathSolar', 'dotSolar', fromSolar, 10);
+            animateFlow('pathGrid', 'dotGrid', fromGrid, 10);
+            animateFlow('pathHome', 'dotHome', home, 15);
+
+            if (toBattery > 0) {
+                setPath('pathBattery', invCenter, batteryCenter);
+                animateFlow('pathBattery', 'dotBattery', toBattery, 10);
+            } else if (fromBattery > 0) {
+                setPath('pathBattery', batteryCenter, invCenter);
+                animateFlow('pathBattery', 'dotBattery', fromBattery, 10);
+            } else {
+                document.getElementById('pathBattery').style.opacity = 0.1;
+                document.getElementById('dotBattery').style.opacity = 0;
+            }
         }
 
+        // Слушатели
         [modeSolar, modeBattery, modeGridLimit].forEach(el => {
             el.addEventListener('change', () => { updateVisibility(); calculate(); });
         });
@@ -726,8 +733,19 @@
             el.addEventListener('input', calculate);
         });
 
-        updateVisibility();
-        calculate();
+        // Инициализация
+        window.addEventListener('resize', () => {
+            updateNodeCenters();
+            calculate();
+        });
+
+        // Запуск после загрузки DOM
+        setTimeout(() => {
+            updateNodeCenters();
+            updateVisibility();
+            calculate();
+        }, 50);
+
     })();
 
     // ===== COOKIE + ЯНДЕКС.МЕТРИКА =====
