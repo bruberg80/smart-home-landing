@@ -141,10 +141,6 @@
                                 <label>Потребление дома: <span id="valHome">5.0</span> кВт</label>
                                 <input type="range" id="inputHome" min="0.5" max="15" step="0.1" value="5.0">
                             </div>
-                            <div class="slider-group" id="sliderBattery">
-                                <label>Заряд батареи: <span id="valBattery">75</span>%</label>
-                                <input type="range" id="inputBattery" min="0" max="100" step="1" value="75">
-                            </div>
                             <div class="slider-group" id="sliderGridLimit">
                                 <label>Лимит сети: <span id="valGridLimit">5.0</span> кВт</label>
                                 <input type="range" id="inputGridLimit" min="1" max="10" step="0.5" value="5.0">
@@ -195,7 +191,7 @@
                                     <div class="d-icon" style="color: #10b981;">🔋</div>
                                     <div class="d-title">Батарея</div>
                                     <div class="d-value" id="batteryPower">0.0 кВт</div>
-                                    <div class="d-sub" id="batterySub">75%</div>
+                                    <div class="d-sub" id="batterySub">резерв</div>
                                 </div>
 
                                 <div class="d-node d-home" id="nodeHome">
@@ -478,19 +474,16 @@
         const diagram = document.getElementById('deyeDiagram');
         const svg = document.getElementById('deyeSvg');
 
-        // DOM элементы
         const modeSolar = document.getElementById('modeSolar');
         const modeBattery = document.getElementById('modeBattery');
         const modeGridLimit = document.getElementById('modeGridLimit');
 
         const inputSolar = document.getElementById('inputSolar');
         const inputHome = document.getElementById('inputHome');
-        const inputBattery = document.getElementById('inputBattery');
         const inputGridLimit = document.getElementById('inputGridLimit');
 
         const valSolar = document.getElementById('valSolar');
         const valHome = document.getElementById('valHome');
-        const valBattery = document.getElementById('valBattery');
         const valGridLimit = document.getElementById('valGridLimit');
 
         const solarPower = document.getElementById('solarPower');
@@ -508,15 +501,12 @@
         const systemStatus = document.getElementById('systemStatus');
 
         const sliderSolar = document.getElementById('sliderSolar');
-        const sliderBattery = document.getElementById('sliderBattery');
         const sliderGridLimit = document.getElementById('sliderGridLimit');
 
-        // Координаты для SVG
         let invCenter, solarCenter, gridCenter, homeCenter, batteryCenter;
 
         function updateVisibility() {
             sliderSolar.classList.toggle('hidden', !modeSolar.checked);
-            sliderBattery.classList.toggle('hidden', !modeBattery.checked);
             sliderGridLimit.classList.toggle('hidden', !modeGridLimit.checked);
         }
 
@@ -524,10 +514,15 @@
             return v.toFixed(1).replace('.', ',') + ' кВт';
         }
 
-        // Обновление координат элементов при ресайзе
+        function setFill(el) {
+            if (!el) return;
+            const min = +el.min, max = +el.max, val = +el.value;
+            el.style.setProperty('--fill', ((val - min) / (max - min) * 100) + '%');
+        }
+
         function updateNodeCenters() {
             const rect = diagram.getBoundingClientRect();
-            if (rect.width === 0) return; // Защита, если скрыто
+            if (rect.width === 0) return;
             
             svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
 
@@ -548,13 +543,11 @@
             homeCenter = getCenter('nodeHome');
             batteryCenter = getCenter('nodeBattery');
 
-            // Рисуем статические пути
             setPath('pathSolar', solarCenter, invCenter);
             setPath('pathGrid', gridCenter, invCenter);
             setPath('pathHome', invCenter, homeCenter);
         }
 
-        // Рисование пути с отступами от краев блоков
         function setPath(pathId, start, end) {
             if (!start || !end) return;
             const dx = end.x - start.x;
@@ -573,7 +566,6 @@
             document.getElementById(pathId).setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2}`);
         }
 
-        // Анимация потока
         function animateFlow(pathId, dotId, power, maxPower) {
             const path = document.getElementById(pathId);
             const dot = document.getElementById(dotId);
@@ -581,8 +573,8 @@
 
             if (active) {
                 const ratio = Math.min(power / maxPower, 1);
-                const width = 2 + ratio * 4;          // 2-6px
-                const duration = 1.8 - ratio * 1.2;   // 1.8-0.6s
+                const width = 2 + ratio * 4;
+                const duration = 1.8 - ratio * 1.2;
 
                 path.style.opacity = '0.9';
                 path.style.strokeWidth = width;
@@ -601,59 +593,64 @@
         }
 
         function calculate() {
-            // 1. Сбор данных
+            // Обновляем ползунки
+            setFill(inputSolar);
+            setFill(inputHome);
+            setFill(inputGridLimit);
+
             const solar = modeSolar.checked ? parseFloat(inputSolar.value) : 0;
             const home = parseFloat(inputHome.value);
-            const batterySoc = modeBattery.checked ? parseInt(inputBattery.value) : 0;
             const gridLimit = modeGridLimit.checked ? parseFloat(inputGridLimit.value) : Infinity;
+            
+            // Батарея включается автоматически, если включен Peak-shaving (лимит сети)
+            const batteryEnabled = modeBattery.checked || modeGridLimit.checked;
 
             valSolar.textContent = solar.toFixed(1).replace('.', ',');
             valHome.textContent = home.toFixed(1).replace('.', ',');
-            valBattery.textContent = batterySoc;
             valGridLimit.textContent = gridLimit === Infinity ? '∞' : gridLimit.toFixed(1).replace('.', ',');
 
-            // 2. Распределение энергии (Deye Logic)
             let fromSolar = 0, fromGrid = 0, fromBattery = 0, toBattery = 0;
 
-            // Солнце питает дом
             fromSolar = Math.min(solar, home);
             let deficit = home - fromSolar;
             let surplus = solar - home;
 
             // Излишек солнца в батарею
-            if (surplus > 0 && modeBattery.checked && batterySoc < 100) {
+            if (surplus > 0 && modeBattery.checked) {
                 toBattery = surplus;
             }
 
-            // Дефицит из сети (с учетом лимита Peak-shaving)
+            // Дефицит
             if (deficit > 0) {
-                let gridCanGive = modeGridLimit.checked ? Math.min(deficit, gridLimit) : deficit;
-                fromGrid = gridCanGive;
-                deficit -= gridCanGive;
-            }
-
-            // Остаток дефицита из батареи
-            if (deficit > 0) {
-                if (modeBattery.checked && batterySoc > 0) {
-                    fromBattery = deficit;
-                    deficit = 0;
+                if (modeGridLimit.checked) {
+                    fromGrid = Math.min(deficit, gridLimit);
+                    let remaining = deficit - fromGrid;
+                    if (remaining > 0) {
+                        if (batteryEnabled) {
+                            fromBattery = remaining; // Добираем из АКБ
+                        } else {
+                            fromGrid += remaining; // Сеть игнорирует лимит
+                        }
+                    }
                 } else {
-                    // Если батарея пуста, сеть игнорирует лимит
-                    fromGrid += deficit;
-                    deficit = 0;
+                    if (batteryEnabled) {
+                        fromBattery = deficit;
+                    } else {
+                        fromGrid = deficit;
+                    }
                 }
             }
 
-            // 3. Статус
+            // Статус
             let status = 'On grid';
             let statusColor = '#22c55e';
 
-            if (fromBattery > 0 && fromGrid === 0) {
-                status = 'Автономия (АКБ)';
-                statusColor = '#ef4444';
-            } else if (fromBattery > 0 && fromGrid > 0) {
+            if (fromBattery > 0 && fromGrid > 0) {
                 status = 'Сеть + АКБ';
                 statusColor = '#8b5cf6';
+            } else if (fromBattery > 0 && fromGrid === 0) {
+                status = 'Автономия (АКБ)';
+                statusColor = '#ef4444';
             } else if (fromSolar > 0 && fromGrid === 0 && toBattery === 0) {
                 status = 'Питание от солнца';
                 statusColor = '#f59e0b';
@@ -673,7 +670,7 @@
                 statusColor = '#ef4444';
             }
 
-            // 4. Обновление UI
+            // Обновление UI
             solarPower.textContent = kw(fromSolar);
             gridPower.textContent = kw(fromGrid);
             homePower.textContent = kw(home);
@@ -683,13 +680,16 @@
 
             if (toBattery > 0) {
                 batteryPower.textContent = '+' + kw(toBattery);
-                batterySub.textContent = 'заряд ' + batterySoc + '%';
+                batterySub.textContent = 'зарядка';
             } else if (fromBattery > 0) {
                 batteryPower.textContent = kw(fromBattery);
-                batterySub.textContent = 'разряд ' + batterySoc + '%';
+                // Расчет времени работы исходя из емкости 20 кВт*ч
+                const hours = 20 / fromBattery;
+                const timeText = hours >= 24 ? (hours / 24).toFixed(1).replace('.', ',') + ' дн.' : hours.toFixed(1).replace('.', ',') + ' ч.';
+                batterySub.textContent = `~ ${timeText} разряд`;
             } else {
                 batteryPower.textContent = '0.0 кВт';
-                batterySub.textContent = batterySoc + '% · LiFePO4';
+                batterySub.textContent = 'резерв';
             }
 
             solarSub.textContent = fromSolar > 0 ? 'генерация' : (modeSolar.checked ? 'нет солнца' : 'выключено');
@@ -701,13 +701,13 @@
             systemStatus.querySelector('.status-dot').style.background = statusColor;
             statusText.textContent = status;
 
-            // Подсветка активных нод
+            // Подсветка
             document.getElementById('nodeSolar').classList.toggle('active', fromSolar > 0.05);
             document.getElementById('nodeGrid').classList.toggle('active', fromGrid > 0.05);
             document.getElementById('nodeBattery').classList.toggle('active', toBattery > 0.05 || fromBattery > 0.05);
             document.getElementById('nodeHome').classList.toggle('active', home > 0.05);
 
-            // 5. Обновление анимации
+            // Анимация
             animateFlow('pathSolar', 'dotSolar', fromSolar, 10);
             animateFlow('pathGrid', 'dotGrid', fromGrid, 10);
             animateFlow('pathHome', 'dotHome', home, 15);
@@ -724,22 +724,19 @@
             }
         }
 
-        // Слушатели
         [modeSolar, modeBattery, modeGridLimit].forEach(el => {
             el.addEventListener('change', () => { updateVisibility(); calculate(); });
         });
 
-        [inputSolar, inputHome, inputBattery, inputGridLimit].forEach(el => {
+        [inputSolar, inputHome, inputGridLimit].forEach(el => {
             el.addEventListener('input', calculate);
         });
 
-        // Инициализация
         window.addEventListener('resize', () => {
             updateNodeCenters();
             calculate();
         });
 
-        // Запуск после загрузки DOM
         setTimeout(() => {
             updateNodeCenters();
             updateVisibility();
